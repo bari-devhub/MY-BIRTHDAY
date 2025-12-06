@@ -1,0 +1,355 @@
+ /* --- Sleek Chrome & Midnight Theme CSS Styles Start Here --- */
+
+        :root {
+            /* Luxury Chrome Palette */
+            --dark-black: #000000;
+            --mid-black: #080808;
+            --chrome-white: #FFFFFF;
+            --chrome-light: #EEEEEE; /* Light silver/white for highlights */
+            --chrome-dark: #A9A9A9; /* Dark silver/grey for shadow/depth */
+            --accent-red: #E74C3C; /* Small pop of color for emphasis */
+            /* Background Gradient: Deep Black to Dark Grey */
+            --bg-gradient: radial-gradient(circle at center, #111111 0%, #000000 100%);
+        }
+
+        /* SCROLL FIX */
+        html {
+            height: 100%;
+            background: var(--bg-gradient); 
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif; 
+            margin: 0;
+            padding: 50px 0 0 0; 
+            display: flex;
+            flex-direction: column; 
+            justify-content: flex-start;
+            align-items: center;
+            color: var(--chrome-light);
+            background: transparent; 
+            overflow-y: auto; 
+        }
+        
+        /* Background Particle Effect */
+        .particle {
+            position: fixed; 
+            width: 3px;
+            height: 3px;
+            background: var(--chrome-light);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 5px var(--chrome-light);
+            animation: moveParticle 15s infinite linear;
+            opacity: 0.3; 
+        }
+        /* Celebration Particle: Emojis that float up */
+        .celebration-particle {
+            position: fixed;
+            font-size: 24px;
+            animation: floatUp 5s ease-out forwards;
+            opacity: 0;
+            z-index: 9999;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        .particle:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 70%; left: 20%; animation-delay: 3s; width: 4px; height: 4px; }
+        .particle:nth-child(3) { bottom: 5%; right: 15%; animation-delay: 6s; }
+        .particle:nth-child(4) { top: 20%; right: 10%; animation-delay: 9s; width: 2px; height: 2px; }
+        .particle:nth-child(5) { bottom: 30%; left: 40%; animation-delay: 12s; }
+
+        @keyframes moveParticle {
+            0% { transform: translate(0, 0); opacity: 0.3; }
+            50% { transform: translate(100px, 50px); opacity: 0.7; }
+            100% { transform: translate(0, 0); opacity: 0.3; }
+        }
+
+        /* --- NEW TOP HEADER STYLE --- */
+        .top-header {
+            width: 800px;
+            max-width: 90%;
+            padding: 10px 0 20px 0;
+            text-align: center;
+            margin-bottom: 20px; 
+            z-index: 15;
+        }
+
+        .top-header h1 {
+            font-family: 'Playfair Display', serif; 
+            font-size: 5em; 
+            font-weight: 900;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, var(--chrome-white) 0%, var(--chrome-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.7); 
+            animation: fadeInDown 1.5s ease-out;
+        }
+        
+        /* The Sleek Card Container */
+        .container {
+            background: rgba(10, 10, 10, 0.8); 
+            border-radius: 15px;
+            border: 1px solid var(--chrome-dark); 
+            padding: 50px 60px; 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9); 
+            text-align: center;
+            max-width: 90%;
+            width: 800px;
+            z-index: 10; 
+            transition: transform 0.3s;
+            margin-bottom: 50px; 
+        }
+
+        /* --- Inner Header & Message (The Countdown Header) --- */
+        .inner-header h1 {
+            font-family: 'Playfair Display', serif; 
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-size: 2.5em; 
+            letter-spacing: 5px; 
+            background: linear-gradient(180deg, var(--chrome-light) 0%, var(--chrome-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); 
+        }
+
+        .birthday-message h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--chrome-light);
+            font-weight: 700;
+            margin-top: 30px;
+            font-size: 2em;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px var(--accent-red);
+        }
+
+        .birthday-message p {
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--chrome-light);
+            max-width: 600px;
+            margin: 15px auto 0;
+            font-size: 1.1em;
+        }
+
+        /* --- Countdown Timer (VISIBILITY FIX APPLIED HERE) --- */
+        .countdown-timer {
+            margin: 40px 0;
+            padding: 30px;
+            background: var(--mid-black); 
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1) inset;
+            border-left: 5px solid var(--accent-red); 
+            /* FIX: Ensure immediate visibility by setting opacity to 1 and removing animation */
+            opacity: 1; 
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .time-box {
+            background-color: var(--dark-black);
+            color: var(--chrome-light);
+            padding: 20px 15px;
+            border-radius: 8px;
+            flex-grow: 1;
+            min-width: 90px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.9);
+            transition: all 0.3s;
+            border: 1px solid var(--chrome-dark);
+        }
+        
+        .time-box:hover {
+            transform: scale(1.05);
+            background-color: var(--mid-black);
+            box-shadow: 0 0 20px var(--accent-red); 
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 4em;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+
+        /* --- QUOTES SECTION --- */
+        .quotes-section {
+            margin: 40px 0;
+        }
+        .quotes-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-red);
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .quote-card {
+            background: var(--mid-black);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            border: 1px solid var(--chrome-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .quote-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4); 
+        }
+        .quote-card p {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--chrome-light);
+            margin: 0;
+            font-size: 0.95em;
+        }
+        .quote-card span {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.8em;
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        /* --- Image Area --- */
+        .image-area {
+            margin-top: 30px;
+        }
+
+        #my-birthday-image {
+            width: 100%; 
+            max-width: 300px; 
+            height: 300px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 10px solid var(--chrome-light); 
+            box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.05), 0 0 40px rgba(255, 255, 255, 0.3); 
+            transition: all 0.5s ease-in-out;
+            animation: zoomIn 1s ease-out 1s forwards;
+            opacity: 0;
+        }
+        
+        /* --- FOOTER STYLE --- */
+        .main-footer {
+            width: 100%;
+            background-color: var(--mid-black);
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid var(--chrome-dark);
+            color: var(--chrome-dark);
+            font-size: 0.9em;
+            margin-top: 50px; 
+        }
+        .main-footer p {
+            margin: 0;
+            font-weight: 300;
+        }
+        /* Footer link styling (Hover effect) */
+        .footer-link {
+            color: var(--chrome-dark);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+        .footer-link:hover {
+            color: var(--accent-red); /* Color changes to red on hover */
+        }
+
+        /* 🔑 MODAL STYLING TO MATCH THEME 🔑 */
+        .modal-content {
+            background-color: var(--mid-black);
+            color: var(--chrome-light);
+            border: 1px solid var(--chrome-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+        }
+        .modal-header {
+            border-bottom: 1px solid var(--chrome-dark);
+        }
+        .modal-header h5 {
+            color: var(--chrome-light); 
+            font-family: 'Playfair Display', serif;
+        }
+        .modal-body a {
+            color: var(--accent-red); 
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .modal-body a:hover {
+            color: var(--chrome-light);
+        }
+        .list-unstyled li {
+            margin-bottom: 10px;
+        }
+        .modal-body i {
+            margin-right: 10px;
+        }
+        .btn-close {
+            filter: invert(1); 
+        }
+        .btn-outline-light {
+            border-color: var(--chrome-dark);
+            color: var(--chrome-light);
+            transition: background-color 0.3s;
+        }
+        .btn-outline-light:hover {
+            background-color: var(--accent-red);
+            color: var(--chrome-white);
+            border-color: var(--accent-red);
+        }
+        
+        /* --- Keyframe Animations --- */
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Media Query for Smaller Screens --- */
+        @media (max-width: 650px) {
+            .top-header h1 {
+                font-size: 3em;
+                letter-spacing: 5px;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+            .inner-header h1 {
+                font-size: 1.8em;
+                letter-spacing: 2px;
+            }
+            #countdown {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .time-box {
+                flex-basis: 45%; 
+            }
+            .time-box span {
+                font-size: 3em;
+            }
+            .quote-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* --- Sleek Chrome & Midnight Theme CSS Styles End Here --- */
